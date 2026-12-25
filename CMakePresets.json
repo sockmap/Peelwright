@@ -17,8 +17,7 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
-        "PEELWRIGHT_ASAN": "ON",
-        "PEELWRIGHT_REPORT_UI": "OFF"
+        "PEELWRIGHT_ASAN": "ON"
       }
     }
   ],

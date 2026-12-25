@@ -1,9 +1,6 @@
 /build/
 /out/
 /.venv/
-node_modules/
-ui/dist/
-ui/test-output/
 __pycache__/
 .pytest_cache/
 *.exe

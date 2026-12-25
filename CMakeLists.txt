@@ -5,7 +5,6 @@ if(NOT MSVC)
   message(FATAL_ERROR "Peelwright is built with the Microsoft C compiler.")
 endif()
 
-option(PEELWRIGHT_REPORT_UI "Build the React report and embed it in the command line tool" OFF)
 option(PEELWRIGHT_ASAN "Build with AddressSanitizer" OFF)
 
 set(CMAKE_C_STANDARD 17)
@@ -50,10 +49,6 @@ add_executable(peelwright_cli src/cli/main.c src/cli/options.c src/cli/output.c 
 set_target_properties(peelwright_cli PROPERTIES OUTPUT_NAME peelwright)
 target_include_directories(peelwright_cli PRIVATE src/core)
 target_link_libraries(peelwright_cli PRIVATE peelwright peelwright_options)
-
-if(PEELWRIGHT_REPORT_UI)
-  add_subdirectory(ui)
-endif()
 
 include(CTest)
 if(BUILD_TESTING)

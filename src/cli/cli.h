@@ -24,8 +24,7 @@ typedef enum cli_command {
 
 typedef enum cli_format {
     OUTPUT_TEXT,
-    OUTPUT_JSON,
-    OUTPUT_HTML
+    OUTPUT_JSON
 } cli_format;
 
 typedef struct cli_options {

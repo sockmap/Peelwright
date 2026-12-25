@@ -47,18 +47,18 @@ static bool read_number(argument_reader *reader, const char *option, uint32_t mi
 
 static bool read_format(argument_reader *reader, cli_options *options)
 {
-    static const char *const names[] = {"text", "json", "html"};
+    static const char *const names[] = {"text", "json"};
     const char *text = next_value(reader, "--format");
     if (text == NULL) {
         return false;
     }
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 2; i++) {
         if (strcmp(text, names[i]) == 0) {
             options->format = (cli_format)i;
             return true;
         }
     }
-    return fail_with(reader, "Unknown format \"%.60s\". Use text, json or html.", text);
+    return fail_with(reader, "Unknown format \"%.60s\". Use text or json.", text);
 }
 
 static bool read_policy(argument_reader *reader, cli_options *options)
@@ -137,9 +137,6 @@ static bool check_complete(argument_reader *reader, const cli_options *options)
     if (options->path_count != wanted) {
         return fail_with(reader, "This command needs %s.",
                          options->command == COMMAND_COMPARE ? "two files" : options->command == COMMAND_SCAN ? "a folder" : "a file");
-    }
-    if (options->format == OUTPUT_HTML && options->output == NULL) {
-        return fail_with(reader, "The html format needs %s.", "--output FILE");
     }
     return true;
 }

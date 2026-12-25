@@ -8,8 +8,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-#define TEMPLATE_MARKER "__PEELWRIGHT_REPORT__"
-
 wchar_t *to_wide(const char *text)
 {
     int length = MultiByteToWideChar(CP_UTF8, 0, text, -1, NULL, 0);
@@ -154,53 +152,8 @@ static bool write_file(const char *path, const char *text, size_t length)
     return complete;
 }
 
-static bool load_template(byte_view *page)
-{
-    HRSRC resource = FindResourceW(NULL, L"PEELWRIGHT_TEMPLATE", MAKEINTRESOURCEW(10));
-    HGLOBAL loaded = resource != NULL ? LoadResource(NULL, resource) : NULL;
-    page->data = loaded != NULL ? LockResource(loaded) : NULL;
-    page->size = page->data != NULL ? SizeofResource(NULL, resource) : 0;
-    return page->size != 0;
-}
-
-static bool find_marker(byte_view page, size_t *position)
-{
-    size_t length = strlen(TEMPLATE_MARKER);
-    for (size_t i = 0; i + length <= page.size; i++) {
-        if (memcmp(page.data + i, TEMPLATE_MARKER, length) == 0) {
-            *position = i;
-            return true;
-        }
-    }
-    return false;
-}
-
-static bool write_html(const char *path, const char *json, size_t length)
-{
-    byte_view page = {0};
-    size_t position = 0;
-    text_buffer document = {0};
-    if (!load_template(&page) || !find_marker(page, &position)) {
-        write_error("This build does not include the HTML report. Build it with PEELWRIGHT_REPORT_UI=ON.");
-        return false;
-    }
-    size_t rest = position + strlen(TEMPLATE_MARKER);
-    text_append(&document, (const char *)page.data, position);
-    text_append(&document, json, length);
-    text_append(&document, (const char *)page.data + rest, page.size - rest);
-    bool complete = !document.failed && write_file(path, document.data, document.length);
-    if (document.failed) {
-        write_error("There is not enough memory.");
-    }
-    text_release(&document);
-    return complete;
-}
-
 bool write_output(const cli_options *options, const char *text, size_t length)
 {
-    if (options->format == OUTPUT_HTML) {
-        return write_html(options->output, text, length);
-    }
     if (options->output != NULL) {
         return write_file(options->output, text, length);
     }
