@@ -22,6 +22,7 @@ char *text_detach(text_buffer *buffer, size_t *length);
 void text_append(text_buffer *buffer, const char *text, size_t length);
 void text_puts(text_buffer *buffer, const char *text);
 void text_format(text_buffer *buffer, const char *format, ...);
+void text_put_decimal(text_buffer *buffer, double value);
 void text_put_code_point(text_buffer *buffer, uint32_t code_point);
 void text_put_visible(text_buffer *buffer, uint32_t code_point);
 void text_put_json(text_buffer *buffer, uint32_t code_point);

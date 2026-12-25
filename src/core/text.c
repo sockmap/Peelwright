@@ -81,6 +81,12 @@ void text_format(text_buffer *buffer, const char *format, ...)
     buffer->length += (size_t)needed;
 }
 
+void text_put_decimal(text_buffer *buffer, double value)
+{
+    unsigned long long thousandths = (unsigned long long)(value * 1000.0 + 0.5);
+    text_format(buffer, "%llu.%03llu", thousandths / 1000, thousandths % 1000);
+}
+
 void text_put_code_point(text_buffer *buffer, uint32_t code_point)
 {
     char bytes[4];
@@ -262,7 +268,7 @@ void json_hex(json_writer *json, uint64_t value)
 void json_decimal(json_writer *json, double value)
 {
     begin_value(json);
-    text_format(json->out, "%.3f", value);
+    text_put_decimal(json->out, value);
 }
 
 void json_bool(json_writer *json, bool value)
