@@ -1,0 +1,6 @@
+LIBRARY small
+EXPORTS
+  Alpha
+  Beta @7
+  Hidden = Alpha @9 NONAME
+  Forwarded = KERNEL32.Sleep
